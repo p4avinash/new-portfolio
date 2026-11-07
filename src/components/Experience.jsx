@@ -13,6 +13,7 @@ const Experience = () => {
               key={exp.id}
               {...exp}
               isFirst={index === 0}
+              isLast={index === experiences.length - 1}
             />
           ))}
         </div>

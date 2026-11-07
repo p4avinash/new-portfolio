@@ -43,6 +43,7 @@ const EngineeringImpact = () => {
               variants={itemVariants}
               whileHover={{ y: -3 }}
               transition={{ duration: 0.2 }}
+              className='h-full flex flex-col'
             >
               <BotanicalWrapper
                 variant='subtle-ivy'

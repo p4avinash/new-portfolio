@@ -58,7 +58,7 @@ const About = () => {
             transition={{ duration: 0.4, ease: "easeOut" }}
             className='lg:col-span-7 space-y-6'
           >
-            <BotanicalWrapper variant='vine-climb' blossomColor='lavender'>
+            <BotanicalWrapper variant='card-embrace' blossomColor='lavender'>
               <div className='bg-white p-6 sm:p-8 rounded-2xl space-y-4 shadow-card border border-[#E4DFD3]'>
                 <h3 className='text-2xl font-bold text-[#1A2920] tracking-tight'>
                   Engineering scalable web products & AI systems with precision

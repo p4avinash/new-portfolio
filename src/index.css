@@ -99,9 +99,53 @@
   animation: blossomBloom 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
 }
 
+/* Animated Tangled Vine Border Wrapping Effect */
+.tangled-vine-primary {
+  stroke-dasharray: 100;
+  stroke-dashoffset: 100;
+  opacity: 0;
+  transition: stroke-dashoffset 0.85s cubic-bezier(0.25, 1, 0.5, 1), opacity 0.3s ease-out;
+}
+
+.group\/botanical:hover .tangled-vine-primary,
+.group\/botanical:focus-within .tangled-vine-primary {
+  stroke-dashoffset: 0;
+  opacity: 0.95;
+}
+
+.tangled-vine-secondary {
+  stroke-dasharray: 100;
+  stroke-dashoffset: 100;
+  opacity: 0;
+  transition: stroke-dashoffset 1s cubic-bezier(0.2, 0.8, 0.2, 1) 0.08s, opacity 0.35s ease-out;
+}
+
+.group\/botanical:hover .tangled-vine-secondary,
+.group\/botanical:focus-within .tangled-vine-secondary {
+  stroke-dashoffset: 0;
+  opacity: 0.75;
+}
+
+.vine-tendril-grow {
+  stroke-dasharray: 80;
+  stroke-dashoffset: 80;
+  opacity: 0;
+  transition: stroke-dashoffset 0.7s cubic-bezier(0.3, 1, 0.4, 1) 0.1s, opacity 0.25s ease-out;
+}
+
+.group\/botanical:hover .vine-tendril-grow,
+.group\/botanical:focus-within .vine-tendril-grow {
+  stroke-dashoffset: 0;
+  opacity: 0.9;
+}
+
 /* Reduced Motion Safety */
 @media (prefers-reduced-motion: reduce) {
-  .animate-blossom-bloom {
+  .animate-blossom-bloom,
+  .tangled-vine-primary,
+  .tangled-vine-secondary,
+  .vine-tendril-grow {
     animation: none !important;
+    transition: none !important;
   }
 }

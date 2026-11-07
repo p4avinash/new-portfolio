@@ -21,13 +21,13 @@ const ProjectsCard = ({ url, img, github, title, subtitle, text, tags, highlight
     <motion.article
       variants={itemVariants}
       whileHover={{ y: -4, transition: { duration: 0.2 } }}
-      className='h-full'
+      className='h-full flex flex-col'
     >
-      <BotanicalWrapper variant='corner-bloom' blossomColor={flowerColor} className='h-full'>
+      <BotanicalWrapper variant='corner-bloom' blossomColor={flowerColor} className='h-full flex flex-col'>
         <div className='bg-white rounded-2xl border border-[#E4DFD3] overflow-hidden flex flex-col justify-between group duration-300 shadow-card hover:shadow-card-hover hover:border-[#2D5A43]/40 h-full'>
-          <div>
+          <div className='flex-1 flex flex-col'>
             {/* Thumbnail Image Container with subtle parallax hover */}
-            <div className='relative overflow-hidden aspect-video bg-[#F3EFE6] border-b border-[#E4DFD3]'>
+            <div className='relative overflow-hidden aspect-video bg-[#F3EFE6] border-b border-[#E4DFD3] shrink-0'>
               <img
                 src={img}
                 alt={title}
@@ -46,37 +46,39 @@ const ProjectsCard = ({ url, img, github, title, subtitle, text, tags, highlight
             </div>
 
             {/* Card Body */}
-            <div className='p-6 sm:p-7 space-y-3.5'>
-              <div>
-                <h3 className='text-xl font-bold text-[#1A2920] group-hover:text-[#2D5A43] transition-colors duration-150 tracking-tight'>
-                  {title}
-                </h3>
-                {subtitle && (
-                  <p className='text-xs font-mono text-[#455A4E] font-semibold mt-1'>
-                    {subtitle}
-                  </p>
+            <div className='p-6 sm:p-7 space-y-3.5 flex-1 flex flex-col justify-between'>
+              <div className='space-y-3.5'>
+                <div>
+                  <h3 className='text-xl font-bold text-[#1A2920] group-hover:text-[#2D5A43] transition-colors duration-150 tracking-tight'>
+                    {title}
+                  </h3>
+                  {subtitle && (
+                    <p className='text-xs font-mono text-[#455A4E] font-semibold mt-1'>
+                      {subtitle}
+                    </p>
+                  )}
+                </div>
+
+                <p className='text-[#455A4E] text-sm leading-relaxed'>
+                  {text}
+                </p>
+
+                {/* Highlights List with Leaf Accents */}
+                {highlights && highlights.length > 0 && (
+                  <ul className='space-y-1.5 pt-2 text-xs text-[#455A4E] border-t border-[#EFECE3]'>
+                    {highlights.map((h, i) => (
+                      <li key={i} className='flex items-start gap-2'>
+                        <span className='text-[#2D5A43] font-bold'>▹</span>
+                        <span>{h}</span>
+                      </li>
+                    ))}
+                  </ul>
                 )}
               </div>
 
-              <p className='text-[#455A4E] text-sm leading-relaxed'>
-                {text}
-              </p>
-
-              {/* Highlights List with Leaf Accents */}
-              {highlights && highlights.length > 0 && (
-                <ul className='space-y-1.5 pt-2 text-xs text-[#455A4E] border-t border-[#EFECE3]'>
-                  {highlights.map((h, i) => (
-                    <li key={i} className='flex items-start gap-2'>
-                      <span className='text-[#2D5A43] font-bold'>▹</span>
-                      <span>{h}</span>
-                    </li>
-                  ))}
-                </ul>
-              )}
-
               {/* Technology Badges */}
               {tags && tags.length > 0 && (
-                <div className='flex flex-wrap gap-1.5 pt-2'>
+                <div className='flex flex-wrap gap-1.5 pt-3'>
                   {tags.map((tag, tagIndex) => (
                     <span
                       key={tagIndex}

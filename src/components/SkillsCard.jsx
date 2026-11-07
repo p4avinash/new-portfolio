@@ -20,9 +20,9 @@ const SkillsCard = ({ icon, title, summary, skills, index = 0 }) => {
     <motion.article
       variants={itemVariants}
       whileHover={{ y: -3, transition: { duration: 0.2 } }}
-      className='h-full'
+      className='h-full flex flex-col'
     >
-      <BotanicalWrapper variant='subtle-ivy' blossomColor={flowerColor} className='h-full'>
+      <BotanicalWrapper variant='subtle-ivy' blossomColor={flowerColor} className='h-full flex flex-col'>
         <div className='bg-white p-6 sm:p-7 rounded-2xl border border-[#E4DFD3] flex flex-col justify-between group duration-300 shadow-card hover:shadow-card-hover hover:border-[#2D5A43]/40 h-full'>
           <div className='space-y-3.5'>
             <div className='w-12 h-12 rounded-xl bg-[#2D5A43]/10 border border-[#2D5A43]/20 flex items-center justify-center text-[#2D5A43] group-hover:bg-[#2D5A43]/15 group-hover:scale-105 transition-all duration-300 shadow-subtle'>
