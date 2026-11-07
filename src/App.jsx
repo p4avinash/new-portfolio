@@ -7,12 +7,18 @@ import Hero from './components/Hero';
 import Navbar from './components/Navbar';
 import Projects from './components/Projects';
 import Skills from './components/Skills';
+import FloatingPetals from './components/botanical/FloatingPetals';
+import ClickBloomEffect from './components/botanical/ClickBloomEffect';
 
 const App = () => {
   return (
-    <div className='min-h-screen bg-slate-950 bg-grid-pattern text-slate-100 font-sans selection:bg-violet-500 selection:text-white relative overflow-x-hidden'>
+    <div className='min-h-screen bg-[#FAF9F5] text-[#1A2920] font-sans relative overflow-x-hidden selection:bg-[#EFA6AF]/40 selection:text-[#1A2920]'>
+      {/* Ambient Botanical Layers */}
+      <FloatingPetals />
+      <ClickBloomEffect />
+
       <Navbar />
-      <main>
+      <main className='relative z-20'>
         <Hero />
         <EngineeringImpact />
         <Experience />

@@ -4,9 +4,9 @@ import ExperienceCard from './ExperienceCard';
 
 const Experience = () => {
   return (
-    <section className='py-20 bg-slate-950 text-slate-100 border-b border-slate-900' id='experience'>
-      <div className='align-element'>
-        <SectionTitle text='work experience' subtitle='Professional Journey' />
+    <section className='py-20 bg-[#FAF9F5] text-[#1A2920] border-b border-[#E4DFD3] relative overflow-hidden' id='experience'>
+      <div className='align-element relative z-10'>
+        <SectionTitle text='work experience' subtitle='Professional Journey' color='rose' />
         <div className='max-w-4xl mx-auto mt-12'>
           {experiences.map((exp, index) => (
             <ExperienceCard

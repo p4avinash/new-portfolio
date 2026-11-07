@@ -1,84 +1,112 @@
-import { motion } from 'framer-motion';
-import { FaEnvelope, FaPhoneAlt, FaMapMarkerAlt, FaGithub, FaLinkedin, FaMedium, FaFilePdf, FaHeart } from 'react-icons/fa';
-import resume from '../resume/Avinash_Kumar_Resume_Final_2026.pdf';
-import { links } from '../data';
+import { motion } from "framer-motion";
+import {
+  FaEnvelope,
+  FaPhoneAlt,
+  FaMapMarkerAlt,
+  FaHeart,
+  FaCalendarCheck,
+  FaExternalLinkAlt,
+} from "react-icons/fa";
+import { links } from "../data";
+import BotanicalWrapper from "./botanical/BotanicalWrapper";
 
 const Footer = () => {
   return (
-    <footer id='contact' className='bg-slate-950 text-slate-100 border-t border-slate-900 pt-16 pb-12 relative overflow-hidden'>
-      {/* Background ambient lighting */}
-      <div className='absolute bottom-0 left-1/2 -translate-x-1/2 w-[600px] h-[200px] bg-violet-600/5 blur-[120px] rounded-full pointer-events-none animate-glow-pulse'></div>
-
-      <div className='align-element relative z-10 space-y-12'>
-        {/* Contact Banner Card */}
+    <footer
+      id="contact"
+      className="bg-[#F3EFE6] text-[#1A2920] border-t border-[#E4DFD3] pt-16 pb-12 relative overflow-hidden"
+    >
+      <div className="align-element relative z-20 space-y-10">
+        {/* Contact Banner Card Wrapped in Living Botanical Flora */}
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: '-50px' }}
-          transition={{ duration: 0.5, ease: 'easeOut' }}
-          className='glass-panel p-8 sm:p-12 rounded-3xl grid lg:grid-cols-12 gap-8 items-center relative overflow-hidden shadow-2xl hover:border-violet-500/30 transition-colors'
+          viewport={{ once: true, margin: "-50px" }}
+          transition={{ duration: 0.4, ease: "easeOut" }}
         >
-          <div className='lg:col-span-7 space-y-4'>
-            <span className='text-xs font-mono font-semibold uppercase tracking-widest text-violet-400 bg-violet-500/10 px-3.5 py-1.5 rounded-full border border-violet-500/20 inline-block shadow-sm'>
-              Get In Touch
-            </span>
-            <h3 className='text-3xl sm:text-4xl font-extrabold text-slate-100 tracking-tight'>
-              Let&apos;s build something useful.
-            </h3>
-            <p className='text-slate-400 text-sm sm:text-base leading-relaxed max-w-xl'>
-              I&apos;m open to senior frontend engineering roles, full-stack React/TypeScript opportunities, and complex web architecture challenges. Feel free to reach out directly!
-            </p>
-          </div>
+          <BotanicalWrapper variant="card-embrace" density="lush" blossomColor="coral">
+            <div className="bg-white p-8 sm:p-10 rounded-2xl grid lg:grid-cols-12 gap-8 items-center border border-[#E4DFD3] shadow-card">
+              <div className="lg:col-span-7 space-y-3.5">
+                <span className="text-xs font-mono font-semibold uppercase tracking-wider text-[#2D5A43] bg-[#2D5A43]/10 px-3.5 py-1.5 rounded-full border border-[#2D5A43]/20 inline-block shadow-subtle">
+                  Get In Touch
+                </span>
+                <h3 className="text-3xl sm:text-4xl font-extrabold text-[#1A2920] tracking-tight">
+                  Let&apos;s build something useful.
+                </h3>
+                <p className="text-[#455A4E] text-sm sm:text-base leading-relaxed max-w-xl">
+                  I&apos;m open to senior frontend engineering roles, full-stack React/TypeScript opportunities, and complex web architecture challenges. Feel free to reach out directly!
+                </p>
+              </div>
 
-          <div className='lg:col-span-5 flex flex-col gap-3.5 sm:pl-4'>
-            <motion.a
-              href='mailto:p4avinashkumar@gmail.com'
-              whileHover={{ scale: 1.02 }}
-              whileTap={{ scale: 0.98 }}
-              className='flex items-center gap-3 bg-violet-600 hover:bg-violet-500 text-white font-bold px-6 py-3.5 rounded-2xl text-sm sm:text-base transition-colors duration-200 shadow-lg shadow-violet-500/20 justify-center sm:justify-start focus-ring'
-            >
-              <FaEnvelope className='h-4 w-4' />
-              <span>p4avinashkumar@gmail.com</span>
-            </motion.a>
+              <div className="lg:col-span-5 flex flex-col gap-3 sm:pl-4">
+                <motion.a
+                  href="mailto:p4avinashkumar@gmail.com"
+                  whileHover={{ scale: 1.01 }}
+                  whileTap={{ scale: 0.99 }}
+                  className="flex items-center gap-3 bg-[#FAF9F5] hover:bg-[#EBE7DC] text-[#1A2920] border border-[#E4DFD3] font-medium px-5 py-3 rounded-xl text-sm sm:text-base transition-colors duration-150 shadow-subtle justify-center sm:justify-start focus-ring"
+                >
+                  <FaEnvelope className="text-[#2D5A43] h-4 w-4" />
+                  <span>p4avinashkumar@gmail.com</span>
+                </motion.a>
 
-            <div className='grid grid-cols-2 gap-3'>
-              <motion.a
-                href='tel:+919973516916'
-                whileHover={{ scale: 1.02, borderColor: 'rgba(139, 92, 246, 0.4)' }}
-                whileTap={{ scale: 0.98 }}
-                className='flex items-center justify-center gap-2 bg-slate-900 hover:bg-slate-800 border border-slate-800 text-slate-300 px-4 py-3 rounded-xl text-xs sm:text-sm font-medium transition-colors focus-ring'
-              >
-                <FaPhoneAlt className='text-violet-400 h-3.5 w-3.5' />
-                <span>+91 99735 16916</span>
-              </motion.a>
+                <div className="grid grid-cols-2 gap-2.5">
+                  <motion.a
+                    href="tel:+919973516916"
+                    whileHover={{ scale: 1.01 }}
+                    whileTap={{ scale: 0.99 }}
+                    className="flex items-center justify-center gap-2 bg-[#FAF9F5] hover:bg-[#EBE7DC] border border-[#E4DFD3] text-[#1A2920] px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-medium transition-colors focus-ring"
+                  >
+                    <FaPhoneAlt className="text-[#2D5A43] h-3.5 w-3.5" />
+                    <span>+91 99735 16916</span>
+                  </motion.a>
 
-              <div className='flex items-center justify-center gap-2 bg-slate-900 border border-slate-800 text-slate-300 px-4 py-3 rounded-xl text-xs sm:text-sm font-medium'>
-                <FaMapMarkerAlt className='text-violet-400 h-3.5 w-3.5' />
-                <span>Bihar, India</span>
+                  <div className="flex items-center justify-center gap-2 bg-[#FAF9F5] border border-[#E4DFD3] text-[#1A2920] px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-medium">
+                    <FaMapMarkerAlt className="text-[#2D5A43] h-3.5 w-3.5" />
+                    <span>Bihar, India</span>
+                  </div>
+                </div>
+
+                {/* Direct Cal.com Meeting Booking Button (Opens in New Tab) */}
+                <motion.a
+                  href="https://cal.com/p4avinash/30min"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  whileHover={{ scale: 1.01 }}
+                  whileTap={{ scale: 0.99 }}
+                  className="flex items-center justify-center gap-2.5 py-3 px-4 rounded-xl text-xs sm:text-sm font-semibold transition-all duration-150 border focus-ring bg-[#2D5A43] hover:bg-[#1F4231] text-white shadow-subtle hover:shadow"
+                >
+                  <FaCalendarCheck className="h-4 w-4" />
+                  <span>Schedule 30-Min Call on Calendar</span>
+                  <FaExternalLinkAlt className="h-3 w-3 ml-0.5 opacity-90" />
+                </motion.a>
               </div>
             </div>
-          </div>
+          </BotanicalWrapper>
         </motion.div>
 
         {/* Footer Bottom Links & Copyright */}
-        <div className='pt-8 border-t border-slate-900 flex flex-col md:flex-row items-center justify-between gap-6 text-sm text-slate-400'>
+        <div className="pt-8 border-t border-[#E4DFD3] flex flex-col md:flex-row items-center justify-between gap-6 text-sm text-[#455A4E]">
           {/* Brand */}
-          <div className='space-y-1 text-center md:text-left'>
-            <a href='#home' className='text-lg font-bold text-slate-100 group inline-flex items-center gap-1 focus-ring rounded-sm'>
-              <span>Avinash</span><span className='text-violet-400 font-mono group-hover:translate-x-0.5 transition-transform inline-block'>.dev</span>
+          <div className="space-y-1 text-center md:text-left">
+            <a
+              href="#home"
+              className="text-lg font-bold text-[#1A2920] group inline-flex items-center gap-1 focus-ring rounded-sm"
+            >
+              <span>Avinash</span>
+              <span className="text-[#2D5A43] font-mono">.dev</span>
             </a>
-            <p className='text-xs text-slate-400'>
+            <p className="text-xs text-[#455A4E]">
               Frontend Engineer · React, TypeScript & Next.js
             </p>
           </div>
 
           {/* Quick Nav Links */}
-          <div className='flex flex-wrap justify-center gap-x-6 gap-y-2'>
+          <div className="flex flex-wrap justify-center gap-x-6 gap-y-2">
             {links.map((link) => (
               <a
                 key={link.id}
                 href={link.href}
-                className='capitalize text-xs font-medium text-slate-400 hover:text-violet-400 transition-colors focus-ring rounded-sm'
+                className="capitalize text-xs font-medium text-[#455A4E] hover:text-[#2D5A43] transition-colors focus-ring rounded-sm"
               >
                 {link.text}
               </a>
@@ -86,10 +114,9 @@ const Footer = () => {
           </div>
         </div>
 
-
-        <div className='text-center text-xs text-slate-400 border-t border-slate-900/60 pt-6 flex items-center justify-center gap-1.5'>
+        <div className="text-center text-xs text-[#7A9184] border-t border-[#E4DFD3] pt-6 flex items-center justify-center gap-1.5">
           <span>© {new Date().getFullYear()} Avinash Kumar. Built with</span>
-          <FaHeart className='text-red-500 h-3.5 w-3.5 inline-block heart-spin' />
+          <FaHeart className="text-[#E8838B] h-3.5 w-3.5 inline-block heart-spin" />
           <span>by Avinash Kumar</span>
         </div>
       </div>

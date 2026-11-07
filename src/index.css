@@ -5,10 +5,14 @@
 @layer base {
   html {
     scroll-behavior: smooth;
-    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+    font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background-color: #FAF9F5;
+    color: #1A2920;
   }
   body {
-    @apply bg-slate-950 text-slate-100 antialiased selection:bg-emerald-500 selection:text-slate-950;
+    background-color: #FAF9F5;
+    color: #1A2920;
+    @apply antialiased selection:bg-[#EFA6AF]/40 selection:text-[#1A2920];
   }
 }
 
@@ -16,100 +20,88 @@
   .align-element {
     @apply mx-auto max-w-7xl px-4 sm:px-6 lg:px-8;
   }
-  .glass-panel {
-    @apply bg-slate-900/60 backdrop-blur-md border border-slate-800/80 shadow-xl;
+  
+  .focus-ring {
+    @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2D5A43] focus-visible:ring-offset-2 focus-visible:ring-offset-[#FAF9F5];
   }
-  .glass-card {
-    @apply bg-slate-900/40 backdrop-blur-sm border border-slate-800/60 transition-all duration-300 hover:border-emerald-500/40 hover:shadow-lg hover:shadow-emerald-500/5;
+
+  .botanical-card {
+    @apply bg-white border border-[#E4DFD3] rounded-2xl shadow-card transition-all duration-300;
   }
-  .gradient-text {
-    @apply bg-gradient-to-r from-emerald-400 via-teal-300 to-cyan-400 bg-clip-text text-transparent;
+
+  .botanical-card-interactive {
+    @apply bg-white border border-[#E4DFD3] rounded-2xl shadow-card transition-all duration-300 hover:border-[#2D5A43]/40 hover:shadow-card-hover;
+  }
+
+  .btn-botanical-primary {
+    @apply inline-flex items-center justify-center gap-2 bg-[#2D5A43] hover:bg-[#1F4231] text-white font-medium px-5 py-2.5 rounded-xl text-sm sm:text-base transition-all duration-200 shadow-subtle hover:shadow focus-ring;
+  }
+
+  .btn-botanical-secondary {
+    @apply inline-flex items-center justify-center gap-2 bg-white hover:bg-[#F4F1E8] text-[#1A2920] border border-[#E4DFD3] font-medium px-5 py-2.5 rounded-xl text-sm sm:text-base transition-all duration-200 shadow-subtle focus-ring;
+  }
+
+  .btn-botanical-subtle {
+    @apply inline-flex items-center justify-center gap-2 bg-[#F4F1E8] hover:bg-[#EBE7DC] text-[#2D5A43] border border-[#E4DFD3] font-medium px-5 py-2.5 rounded-xl text-sm sm:text-base transition-all duration-200 focus-ring;
+  }
+
+  .botanical-pill {
+    @apply inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-mono font-medium text-[#2D5A43] bg-[#2D5A43]/10 border border-[#2D5A43]/20 shadow-subtle;
+  }
+
+  .botanical-pill-rose {
+    @apply inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-mono font-medium text-[#D9737D] bg-[#D9737D]/10 border border-[#D9737D]/25 shadow-subtle;
+  }
+
+  .botanical-pill-lavender {
+    @apply inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-mono font-medium text-[#7E6E96] bg-[#9A8CB0]/15 border border-[#9A8CB0]/25 shadow-subtle;
+  }
+
+  .botanical-pill-sage {
+    @apply inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-mono font-medium text-[#455A4E] bg-[#EBE7DC] border border-[#E4DFD3];
   }
 }
 
-/* Custom sleek scrollbar */
+/* Custom Botanical Scrollbar */
 ::-webkit-scrollbar {
-  width: 8px;
+  width: 9px;
 }
 ::-webkit-scrollbar-track {
-  background: #090d16;
+  background: #F3EFE6;
 }
 ::-webkit-scrollbar-thumb {
-  background: #1e293b;
-  border-radius: 4px;
+  background: #A4C3B2;
+  border-radius: 5px;
+  border: 2px solid #F3EFE6;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #10b981;
+  background: #6E8E7D;
 }
 
-/* Default Mode Heart Blinking & 2-Turn Hover Spin */
-@keyframes heartBlink {
-  0%, 100% {
+/* Performant Micro-Animations */
+@keyframes blossomBloom {
+  0% {
+    transform: scale(0.3) rotate(-10deg);
+    opacity: 0;
+  }
+  70% {
+    transform: scale(1.08) rotate(2deg);
     opacity: 1;
   }
-  50% {
-    opacity: 0.35;
-  }
-}
-
-.heart-spin {
-  display: inline-block;
-  transform-origin: center;
-  animation: heartBlink 1.8s cubic-bezier(0.4, 0, 0.6, 1) infinite;
-  transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.3s ease;
-  transform: rotate(0deg);
-  cursor: pointer;
-}
-
-.heart-spin:hover {
-  animation: none;
-  opacity: 1;
-  transform: rotate(720deg) scale(1.2);
-}
-
-/* Floating animation */
-@keyframes floatSlow {
-  0%, 100% {
-    transform: translateY(0px);
-  }
-  50% {
-    transform: translateY(-10px);
-  }
-}
-
-.animate-float-slow {
-  animation: floatSlow 6s ease-in-out infinite;
-}
-
-/* Glow pulse animation */
-@keyframes glowPulse {
-  0%, 100% {
-    opacity: 0.2;
-    transform: scale(1);
-  }
-  50% {
-    opacity: 0.35;
-    transform: scale(1.08);
-  }
-}
-
-.animate-glow-pulse {
-  animation: glowPulse 5s ease-in-out infinite;
-}
-
-/* Subtle Shimmer Effect */
-@keyframes shimmer {
-  0% {
-    background-position: -200% 0;
-  }
   100% {
-    background-position: 200% 0;
+    transform: scale(1) rotate(0deg);
+    opacity: 1;
   }
 }
 
-.animate-shimmer {
-  background: linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(16,185,129,0.15) 50%, rgba(255,255,255,0) 100%);
-  background-size: 200% 100%;
-  animation: shimmer 3s infinite;
+.animate-blossom-bloom {
+  transform-origin: center;
+  animation: blossomBloom 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
 }
 
+/* Reduced Motion Safety */
+@media (prefers-reduced-motion: reduce) {
+  .animate-blossom-bloom {
+    animation: none !important;
+  }
+}
