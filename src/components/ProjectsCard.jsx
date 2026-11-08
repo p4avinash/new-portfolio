@@ -2,6 +2,7 @@
 import { motion } from "framer-motion"
 import { FaGithub, FaExternalLinkAlt } from "react-icons/fa"
 import BotanicalWrapper from "./botanical/BotanicalWrapper"
+import { ZenLeaf } from "./botanical/ZenflowBotanical"
 
 const itemVariants = {
   hidden: { opacity: 0, y: 16 },
@@ -23,7 +24,7 @@ const ProjectsCard = ({ url, img, github, title, subtitle, text, tags, highlight
       whileHover={{ y: -4, transition: { duration: 0.2 } }}
       className='h-full flex flex-col'
     >
-      <BotanicalWrapper variant='corner-bloom' blossomColor={flowerColor} className='h-full flex flex-col'>
+      <BotanicalWrapper variant='corner-bloom' blossomColor={flowerColor} wrapBorder={false} className='h-full flex flex-col'>
         <div className='bg-white rounded-2xl border border-[#E4DFD3] overflow-hidden flex flex-col justify-between group duration-300 shadow-card hover:shadow-card-hover hover:border-[#2D5A43]/40 h-full'>
           <div className='flex-1 flex flex-col'>
             {/* Thumbnail Image Container with subtle parallax hover */}
@@ -36,9 +37,9 @@ const ProjectsCard = ({ url, img, github, title, subtitle, text, tags, highlight
               />
 
               {featured && (
-                <span className='absolute top-3 left-3 bg-[#2D5A43] text-white font-medium text-xs px-3 py-1 rounded-full shadow-subtle flex items-center gap-1.5'>
-                  <svg viewBox='0 0 12 12' width='10' height='10' fill='currentColor'>
-                    <path d='M 6 1 C 4 3, 2 5, 2 8 C 2 10, 4 11, 6 11 C 8 11, 10 10, 10 8 C 10 5, 8 3, 6 1 Z' />
+                <span className='absolute top-3 left-3 bg-[#2D5A43] text-white font-medium text-xs px-3 py-1 rounded-full shadow-subtle flex items-center gap-1.5 backdrop-blur-sm'>
+                  <svg viewBox='-6 -6 12 12' width='10' height='10' className='overflow-visible'>
+                    <ZenLeaf cx={0} cy={0} scale={0.4} rotate={-30} />
                   </svg>
                   <span>Featured Work</span>
                 </span>

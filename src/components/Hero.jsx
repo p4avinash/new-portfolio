@@ -11,6 +11,7 @@ import {
 } from "react-icons/fa";
 import resume from "../resume/Avinash_Kumar_Resume_Final_2026.pdf";
 import BotanicalWrapper from "./botanical/BotanicalWrapper";
+import { ZenSakura } from "./botanical/ZenflowBotanical";
 
 const Tooltip = ({ label }) => (
   <span className="absolute bottom-full mb-2 left-1/2 -translate-x-1/2 opacity-0 scale-95 group-hover:opacity-100 group-hover:scale-100 transition-all duration-150 pointer-events-none bg-[#1A2920] text-white text-xs font-medium px-2.5 py-1 rounded-md shadow-card whitespace-nowrap z-30 tracking-normal">
@@ -67,22 +68,14 @@ const Hero = () => {
               Hi, I&apos;m{" "}
               <span className="text-[#2D5A43] font-serif italic relative inline-block">
                 Avinash Kumar
-                {/* Tiny blossom resting on the name */}
+                {/* Tiny Zenflow botanical blossom resting on the name */}
                 <svg
-                  viewBox="0 0 16 16"
-                  width="16"
-                  height="16"
-                  className="absolute -top-3 -right-3 text-[#E8838B]"
+                  viewBox="-16 -16 32 32"
+                  width="22"
+                  height="22"
+                  className="absolute -top-3.5 -right-3.5 overflow-visible pointer-events-none"
                 >
-                  <circle
-                    cx="8"
-                    cy="8"
-                    r="5"
-                    fill="#F7CCD0"
-                    stroke="#E8838B"
-                    strokeWidth="0.8"
-                  />
-                  <circle cx="8" cy="8" r="2" fill="#F3D17A" />
+                  <ZenSakura cx={0} cy={0} scale={0.46} color="rose" rotate={15} />
                 </svg>
               </span>
             </h1>

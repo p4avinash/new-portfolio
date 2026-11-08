@@ -24,7 +24,7 @@ const Footer = () => {
           viewport={{ once: true, margin: "-50px" }}
           transition={{ duration: 0.4, ease: "easeOut" }}
         >
-          <BotanicalWrapper variant="card-embrace" density="lush" blossomColor="coral">
+          <BotanicalWrapper variant="card-embrace" density="lush" blossomColor="coral" wrapBorder={false}>
             <div className="bg-white p-8 sm:p-10 rounded-2xl grid lg:grid-cols-12 gap-8 items-center border border-[#E4DFD3] shadow-card">
               <div className="lg:col-span-7 space-y-3.5">
                 <span className="text-xs font-mono font-semibold uppercase tracking-wider text-[#2D5A43] bg-[#2D5A43]/10 px-3.5 py-1.5 rounded-full border border-[#2D5A43]/20 inline-block shadow-subtle">

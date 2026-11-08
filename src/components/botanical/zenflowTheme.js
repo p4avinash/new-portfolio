@@ -1,0 +1,66 @@
+export const ZEN_PALETTES = {
+  rose: {
+    outerPetal: '#FCE7F3',
+    outerStroke: '#F472B6',
+    innerPetal: '#FBCFE8',
+    innerStroke: '#EC4899',
+    center: '#FDE68A',
+    stamen: '#D97706',
+    accent: '#E11D48',
+  },
+  sakura: {
+    outerPetal: '#FFF1F2',
+    outerStroke: '#FDA4AF',
+    innerPetal: '#FFE4E6',
+    innerStroke: '#FB7185',
+    center: '#FEF08A',
+    stamen: '#EAB308',
+    accent: '#F43F5E',
+  },
+  lavender: {
+    outerPetal: '#F3E8FF',
+    outerStroke: '#C084FC',
+    innerPetal: '#E9D5FF',
+    innerStroke: '#A855F7',
+    center: '#FEF9C3',
+    stamen: '#CA8A04',
+    accent: '#9333EA',
+  },
+  coral: {
+    outerPetal: '#FFF7ED',
+    outerStroke: '#FDBA74',
+    innerPetal: '#FFEDD5',
+    innerStroke: '#FB923C',
+    center: '#FEF08A',
+    stamen: '#EA580C',
+    accent: '#F97316',
+  },
+  golden: {
+    outerPetal: '#FEFCE8',
+    outerStroke: '#FDE047',
+    innerPetal: '#FEF9C3',
+    innerStroke: '#FACC15',
+    center: '#F97316',
+    stamen: '#B45309',
+    accent: '#EAB308',
+  },
+  jasmine: {
+    outerPetal: '#FFFFFF',
+    outerStroke: '#E5E7EB',
+    innerPetal: '#F9FAFB',
+    innerStroke: '#D1D5DB',
+    center: '#FDE047',
+    stamen: '#D97706',
+    accent: '#F59E0B',
+  },
+};
+
+export const ZEN_GREENS = {
+  stemDark: '#264E36',
+  stemLight: '#3E7B54',
+  leafDark: '#2D5A43',
+  leafLight: '#528567',
+  leafVein: '#7CA98B',
+  budSepal: '#2A543D',
+};
+

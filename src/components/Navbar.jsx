@@ -2,6 +2,8 @@ import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { links } from '../data';
 import { HiMenuAlt3, HiX } from 'react-icons/hi';
+import { ZenSakura, ZenLeaf, ZenTendril } from './botanical/ZenflowBotanical';
+import { ZEN_GREENS } from './botanical/zenflowTheme';
 
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
@@ -78,14 +80,14 @@ const Navbar = () => {
         >
           <span className='relative w-8 h-8 rounded-lg bg-[#2D5A43]/10 border border-[#2D5A43]/25 flex items-center justify-center text-[#2D5A43] font-mono font-semibold text-sm group-hover:bg-[#2D5A43]/20 group-hover:border-[#2D5A43]/40 transition-all duration-200 shadow-subtle'>
             <span>A</span>
-            {/* Tiny sprout leaf peaking out */}
+            {/* Zenflow sculpted sprout leaf peaking out */}
             <svg
-              viewBox='0 0 10 10'
-              width='8'
-              height='8'
-              className='absolute -top-1 -right-1 text-[#3A6B4F] transition-transform duration-300 group-hover:rotate-12'
+              viewBox='-6 -6 12 12'
+              width='10'
+              height='10'
+              className='absolute -top-1 -right-1 text-[#3A6B4F] transition-transform duration-300 group-hover:rotate-12 overflow-visible'
             >
-              <path d='M 0 10 C 2 5, 8 4, 10 0 C 8 6, 4 8, 0 10 Z' fill='currentColor' />
+              <ZenLeaf cx={0} cy={0} scale={0.42} rotate={-30} />
             </svg>
           </span>
           <span>
@@ -125,7 +127,7 @@ const Navbar = () => {
                     <span className='absolute bottom-0.5 left-1/2 -translate-x-1/2 w-1.5 h-1.5 rounded-full bg-[#2D5A43]/80' />
                   )}
 
-                  {/* Botanical Vines & Leaves ANIMATED ON HOVER (growing & blooming, not shifting) */}
+                  {/* Botanical Vines & Flowers ANIMATED ON HOVER (Zenflow Living Bloom) */}
                   <AnimatePresence>
                     {isHovered && (
                       <motion.div
@@ -146,7 +148,7 @@ const Navbar = () => {
                             <motion.path
                               d='M 2 5 Q 25 1, 50 6 T 98 4'
                               fill='none'
-                              stroke='#2D5A43'
+                              stroke={ZEN_GREENS.stemDark}
                               strokeWidth='1.3'
                               strokeLinecap='round'
                               vectorEffect='non-scaling-stroke'
@@ -155,7 +157,7 @@ const Navbar = () => {
                               transition={{ duration: 0.28, ease: 'easeOut' }}
                             />
                           </svg>
-                          {/* Central sprout leaves budding upward from the growing vine */}
+                          {/* Central sculpted sprout budding upward from the growing vine */}
                           <motion.svg
                             initial={{ scale: 0, opacity: 0, y: 3 }}
                             animate={{ scale: 1, opacity: 1, y: 0 }}
@@ -166,18 +168,10 @@ const Navbar = () => {
                               stiffness: 450,
                               damping: 20,
                             }}
-                            viewBox='0 0 16 12'
-                            className='absolute -bottom-0.5 w-3 h-2 text-[#3A6B4F] overflow-visible'
+                            viewBox='-8 -8 16 16'
+                            className='absolute -bottom-0.5 w-4 h-3 overflow-visible'
                           >
-                            <path
-                              d='M 8 10 C 6 6, 3 5, 2 8 C 4 10, 7 11, 8 10 Z'
-                              fill='#4E8362'
-                            />
-                            <path
-                              d='M 8 10 C 10 6, 13 5, 14 8 C 12 10, 9 11, 8 10 Z'
-                              fill='#3A6B4F'
-                            />
-                            <circle cx='8' cy='4' r='1' fill='#E8838B' />
+                            <ZenLeaf cx={0} cy={0} scale={0.4} rotate={-35} />
                           </motion.svg>
                         </div>
 
@@ -191,7 +185,7 @@ const Navbar = () => {
                             <motion.path
                               d='M 98 4 Q 75 7, 50 2 T 2 4'
                               fill='none'
-                              stroke='#3A6B4F'
+                              stroke={ZEN_GREENS.stemLight}
                               strokeWidth='1.1'
                               strokeLinecap='round'
                               vectorEffect='non-scaling-stroke'
@@ -202,14 +196,14 @@ const Navbar = () => {
                           </svg>
                         </div>
 
-                        {/* 3. Top-right corner branch climbing & blooming */}
+                        {/* 3. Top-right corner branch climbing & blooming Zenflow blossom */}
                         <div className='absolute -top-2.5 -right-2 w-5 h-5 pointer-events-none select-none overflow-visible'>
-                          <svg viewBox='0 0 20 20' className='w-full h-full overflow-visible'>
+                          <svg viewBox='-10 -10 24 24' className='w-full h-full overflow-visible'>
                             {/* Climbing twig / vine */}
                             <motion.path
-                              d='M 3 17 C 5 11, 9 7, 15 3'
+                              d='M -6 14 C -4 8, 0 4, 6 0'
                               fill='none'
-                              stroke='#2D5A43'
+                              stroke={ZEN_GREENS.stemDark}
                               strokeWidth='1.4'
                               strokeLinecap='round'
                               initial={{ pathLength: 0, opacity: 0 }}
@@ -217,9 +211,7 @@ const Navbar = () => {
                               transition={{ duration: 0.25, delay: 0.06, ease: 'easeOut' }}
                             />
                             {/* Sprouting leaf on vine */}
-                            <motion.path
-                              d='M 7 11 C 6 7, 11 6, 12 9 C 12 12, 9 12, 7 11 Z'
-                              fill='#3A6B4F'
+                            <motion.g
                               initial={{ scale: 0, opacity: 0 }}
                               animate={{ scale: 1, opacity: 1 }}
                               transition={{
@@ -229,43 +221,36 @@ const Navbar = () => {
                                 stiffness: 450,
                                 damping: 20,
                               }}
-                              style={{ transformOrigin: '7px 11px' }}
-                            />
-                            {/* Miniature blooming flower bud at stem tip */}
+                            >
+                              <ZenLeaf cx={-2} cy={8} scale={0.42} rotate={-25} />
+                            </motion.g>
+                            {/* ZenSakura Blooming Flower at stem tip */}
                             <motion.g
                               initial={{ scale: 0, opacity: 0 }}
                               animate={{ scale: [0, 1.3, 1], opacity: 1 }}
                               transition={{ delay: 0.2, duration: 0.28, ease: 'easeOut' }}
-                              style={{ transformOrigin: '15px 3px' }}
                             >
-                              <circle cx='15' cy='3' r='2.2' fill='#E8838B' />
-                              <circle cx='15' cy='3' r='0.8' fill='#FFF5F5' />
-                              <path
-                                d='M 14 4.5 C 13.5 5.5, 14.5 5.5, 15 4.5 Z'
-                                fill='#2D5A43'
-                              />
+                              <ZenSakura cx={6} cy={0} scale={0.42} color='rose' />
                             </motion.g>
                           </svg>
                         </div>
 
-                        {/* 4. Bottom-left corner curling vine & tender leaves */}
+                        {/* 4. Bottom-left corner curling vine & tender ZenLeaf */}
                         <div className='absolute -bottom-2 -left-2 w-5 h-5 pointer-events-none select-none overflow-visible'>
-                          <svg viewBox='0 0 20 20' className='w-full h-full overflow-visible'>
+                          <svg viewBox='-10 -10 24 24' className='w-full h-full overflow-visible'>
                             {/* Curving vine creeping out */}
                             <motion.path
-                              d='M 17 3 C 12 8, 8 12, 3 16'
+                              d='M 12 -4 C 7 1, 3 5, -2 9'
                               fill='none'
-                              stroke='#2D5A43'
+                              stroke={ZEN_GREENS.stemDark}
                               strokeWidth='1.4'
                               strokeLinecap='round'
                               initial={{ pathLength: 0, opacity: 0 }}
                               animate={{ pathLength: 1, opacity: 1 }}
                               transition={{ duration: 0.25, delay: 0.04, ease: 'easeOut' }}
                             />
-                            {/* First sprouting leaf */}
-                            <motion.path
-                              d='M 10 11 C 7 11, 6 14, 8 16 C 10 16, 11 13, 10 11 Z'
-                              fill='#4E8362'
+                            {/* First sprouting ZenLeaf */}
+                            <motion.g
                               initial={{ scale: 0, opacity: 0 }}
                               animate={{ scale: 1, opacity: 1 }}
                               transition={{
@@ -275,12 +260,11 @@ const Navbar = () => {
                                 stiffness: 450,
                                 damping: 20,
                               }}
-                              style={{ transformOrigin: '10px 11px' }}
-                            />
-                            {/* Second smaller leaf */}
-                            <motion.path
-                              d='M 12 8 C 14 6, 17 7, 16 9 C 15 10, 13 9, 12 8 Z'
-                              fill='#3A6B4F'
+                            >
+                              <ZenLeaf cx={3} cy={4} scale={0.42} rotate={135} />
+                            </motion.g>
+                            {/* Second tendril curl */}
+                            <motion.g
                               initial={{ scale: 0, opacity: 0 }}
                               animate={{ scale: 1, opacity: 1 }}
                               transition={{
@@ -290,33 +274,9 @@ const Navbar = () => {
                                 stiffness: 450,
                                 damping: 20,
                               }}
-                              style={{ transformOrigin: '12px 8px' }}
-                            />
-                          </svg>
-                        </div>
-
-                        {/* 5. Top-left corner tiny climbing sprout */}
-                        <div className='absolute -top-1.5 -left-1 w-3.5 h-3.5 pointer-events-none select-none overflow-visible'>
-                          <svg viewBox='0 0 14 14' className='w-full h-full overflow-visible'>
-                            <motion.path
-                              d='M 12 12 C 8 8, 5 6, 2 5'
-                              fill='none'
-                              stroke='#2D5A43'
-                              strokeWidth='1.2'
-                              strokeLinecap='round'
-                              initial={{ pathLength: 0, opacity: 0 }}
-                              animate={{ pathLength: 1, opacity: 1 }}
-                              transition={{ duration: 0.22, delay: 0.08, ease: 'easeOut' }}
-                            />
-                            <motion.circle
-                              cx='2'
-                              cy='5'
-                              r='1.2'
-                              fill='#4E8362'
-                              initial={{ scale: 0 }}
-                              animate={{ scale: 1 }}
-                              transition={{ delay: 0.18, duration: 0.2 }}
-                            />
+                            >
+                              <ZenTendril cx={-2} cy={9} scale={0.6} rotate={-45} />
+                            </motion.g>
                           </svg>
                         </div>
                       </motion.div>
@@ -369,24 +329,10 @@ const Navbar = () => {
                   <span>{text}</span>
                   {isActive && (
                     <span className='flex items-center gap-1.5 text-[#2D5A43]'>
-                      {/* Leaf & vine sprout indicator */}
-                      <svg viewBox='0 0 24 24' width='18' height='18' fill='none' className='overflow-visible'>
-                        <path
-                          d='M 4 20 C 7 14, 11 9, 18 5'
-                          stroke='#2D5A43'
-                          strokeWidth='1.8'
-                          strokeLinecap='round'
-                        />
-                        <path
-                          d='M 9 14 C 7 11, 10 9, 13 11 C 13 14, 11 15, 9 14 Z'
-                          fill='#3A6B4F'
-                        />
-                        <path
-                          d='M 13 9 C 14 6, 18 7, 17 10 C 16 11, 14 10, 13 9 Z'
-                          fill='#4E8362'
-                        />
-                        <circle cx='18' cy='5' r='2.2' fill='#E8838B' />
-                        <circle cx='18' cy='5' r='0.8' fill='#FAF9F5' />
+                      {/* Zenflow Leaf & blossom indicator */}
+                      <svg viewBox='-12 -12 24 24' width='20' height='20' className='overflow-visible'>
+                        <ZenLeaf cx={-4} cy={4} scale={0.5} rotate={-45} />
+                        <ZenSakura cx={4} cy={-2} scale={0.42} color='rose' />
                       </svg>
                     </span>
                   )}

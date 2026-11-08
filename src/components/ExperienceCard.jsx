@@ -2,6 +2,8 @@
 import { motion } from 'framer-motion';
 import { FaBriefcase, FaCalendarAlt, FaMapMarkerAlt } from 'react-icons/fa';
 import BotanicalWrapper from './botanical/BotanicalWrapper';
+import { ZenSakura, ZenLeaf, ZenTendril } from './botanical/ZenflowBotanical';
+import { ZEN_GREENS } from './botanical/zenflowTheme';
 
 const ExperienceCard = ({ role, company, location, period, type, signals, highlights, tech, isFirst, isLast }) => {
   return (
@@ -23,23 +25,25 @@ const ExperienceCard = ({ role, company, location, period, type, signals, highli
           <path
             d='M 8 0 C 4 50, 12 100, 8 150 C 4 180, 10 200, 8 200'
             fill='none'
-            stroke='#3A6B4F'
+            stroke={ZEN_GREENS.stemDark}
             strokeWidth='2.2'
             strokeLinecap='round'
-            className='transition-colors duration-300 group-hover:stroke-[#2D5A43]'
+            className='transition-colors duration-300 group-hover:stroke-[#1F4231]'
           />
           <path
             d='M 8 0 C 4 50, 12 100, 8 150 C 4 180, 10 200, 8 200'
             fill='none'
-            stroke='#528567'
+            stroke={ZEN_GREENS.stemLight}
             strokeWidth='0.8'
             strokeLinecap='round'
-            className='transition-colors duration-300 group-hover:stroke-[#4E8362]'
+            className='transition-colors duration-300 group-hover:stroke-[#2D5A43]'
           />
-          {/* Sprouting leaves along the timeline vine */}
-          <path d='M 8 45 C 13 40, 18 42, 20 48 C 14 50, 9 48, 8 45 Z' fill='#2D563E' />
-          <path d='M 8 115 C 3 110, -2 112, -4 118 C 2 120, 7 118, 8 115 Z' fill='#4E8362' />
-          <path d='M 8 165 C 13 160, 18 162, 20 168 C 14 170, 9 168, 8 165 Z' fill='#2D563E' />
+
+          {/* Zenflow Sculpted leaves along the timeline vine */}
+          <ZenLeaf cx={8} cy={45} rotate={35} scale={0.55} />
+          <ZenLeaf cx={8} cy={115} rotate={-145} scale={0.55} />
+          <ZenLeaf cx={8} cy={165} rotate={30} scale={0.5} />
+          <ZenTendril cx={8} cy={80} rotate={-35} scale={0.65} />
 
           {/* Terminal botanical flourish at the bottom of the last experience */}
           {isLast && (
@@ -47,20 +51,17 @@ const ExperienceCard = ({ role, company, location, period, type, signals, highli
               <path
                 d='M 8 190 C 7 195, 3 198, 0 196 C -2 194, 0 190, 4 192'
                 fill='none'
-                stroke='#3A6B4F'
+                stroke={ZEN_GREENS.stemDark}
                 strokeWidth='1.6'
                 strokeLinecap='round'
               />
-              <path
-                d='M 8 196 C 12 194, 15 197, 14 200 C 11 201, 8 199, 8 196 Z'
-                fill='#4E8362'
-              />
+              <ZenLeaf cx={6} cy={196} rotate={-15} scale={0.5} />
             </g>
           )}
         </svg>
       </div>
 
-      {/* Milestone Blooming Flower Node */}
+      {/* Milestone Blooming Flower Node (Zenflow Sakura/Rose Botanical Blossom) */}
       <div className='absolute left-2 top-2.5 z-20 pointer-events-none'>
         <div className='relative w-7 h-7 flex items-center justify-center transition-transform duration-300 ease-out group-hover:scale-[1.7] group-hover:rotate-12'>
           {/* Radar ping pulse: continuous for first card, and triggers on hover for ANY card */}
@@ -80,49 +81,20 @@ const ExperienceCard = ({ role, company, location, period, type, signals, highli
             }`}
           />
 
-          <svg viewBox='0 0 32 32' width='28' height='28' className='overflow-visible'>
-            {/* Flower petals - blooms into full rose pink on hover */}
-            {[0, 72, 144, 216, 288].map((angle, i) => (
-              <circle
-                key={i}
-                cx={16 + Math.cos((angle * Math.PI) / 180) * 7.5}
-                cy={16 + Math.sin((angle * Math.PI) / 180) * 7.5}
-                r='4.8'
-                strokeWidth='0.8'
-                className={`transition-all duration-300 ${
-                  isFirst
-                    ? 'fill-[#F7CCD0] stroke-[#E8838B]'
-                    : 'fill-[#EBE7DC] stroke-[#708A7C] group-hover:fill-[#F7CCD0] group-hover:stroke-[#E8838B]'
-                }`}
-              />
-            ))}
-            {/* Center golden seed */}
-            <circle
-              cx='16'
-              cy='16'
-              r='4'
-              className={`transition-all duration-300 ${
-                isFirst
-                  ? 'fill-[#F3D17A]'
-                  : 'fill-[#708A7C] group-hover:fill-[#F3D17A]'
-              }`}
-            />
-            <circle
-              cx='16'
-              cy='16'
-              r='1.8'
-              className={`transition-all duration-300 ${
-                isFirst
-                  ? 'fill-[#D99839]'
-                  : 'fill-[#455A4E] group-hover:fill-[#D99839]'
-              }`}
+          {/* Zenflow Botanical Blossom */}
+          <svg viewBox='-16 -16 32 32' width='28' height='28' className='overflow-visible'>
+            <ZenSakura
+              cx={0}
+              cy={0}
+              scale={0.7}
+              color={isFirst ? 'rose' : 'jasmine'}
             />
           </svg>
         </div>
       </div>
 
-      {/* Card Content Container */}
-      <BotanicalWrapper variant='subtle-ivy' density='low' blossomColor={isFirst ? 'rose' : 'lavender'}>
+      {/* Card Content Container - no hover vines border in work experience */}
+      <BotanicalWrapper variant='none' wrapBorder={false}>
         <motion.article
           whileHover={{ y: -2 }}
           transition={{ duration: 0.2 }}
@@ -177,12 +149,12 @@ const ExperienceCard = ({ role, company, location, period, type, signals, highli
             {highlights.map((point, index) => (
               <li key={index} className='flex items-start gap-3 group/item'>
                 <svg
-                  viewBox='0 0 16 16'
+                  viewBox='-6 -4 16 12'
                   width='14'
                   height='14'
-                  className='text-[#2D5A43] shrink-0 mt-1 transition-transform group-hover/item:scale-125'
+                  className='text-[#2D5A43] shrink-0 mt-1 transition-transform group-hover/item:scale-125 overflow-visible'
                 >
-                  <path d='M 3 13 C 3 8, 8 7, 13 3 C 13 8, 8 13, 3 13 Z' fill='currentColor' />
+                  <ZenLeaf cx={0} cy={0} scale={0.5} rotate={-35} />
                 </svg>
                 <span>{point}</span>
               </li>

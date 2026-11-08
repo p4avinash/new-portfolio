@@ -1,81 +1,60 @@
 /* eslint-disable react/prop-types */
+import { ZenSakura, ZenDaisy, ZenLeaf, ZenTendril } from './ZenflowBotanical';
+import { ZEN_GREENS } from './zenflowTheme';
 
 const BotanicalDivider = ({ className = '', blossomColor = 'rose' }) => {
-  const petals = blossomColor === 'lavender' ? '#9B88B4' : '#E8838B';
-  const petalLight = blossomColor === 'lavender' ? '#D4C5E2' : '#F7CCD0';
-
   return (
     <div
-      className={`relative w-full overflow-hidden pointer-events-none select-none py-1.5 flex justify-center items-center ${className}`}
+      className={`relative w-full overflow-hidden pointer-events-none select-none py-2 flex justify-center items-center ${className}`}
       aria-hidden='true'
     >
       <svg
-        viewBox='0 0 1200 36'
+        viewBox='0 0 1200 40'
         fill='none'
         xmlns='http://www.w3.org/2000/svg'
-        className='w-full max-w-6xl h-8 opacity-75'
+        className='w-full max-w-6xl h-9 opacity-80'
         preserveAspectRatio='none'
       >
-        {/* Main curved vine stem */}
+        {/* Main sinuous vine stem */}
         <path
-          d='M 0 18 C 150 26, 300 10, 450 18 C 600 26, 750 10, 900 18 C 1050 26, 1150 12, 1200 18'
-          stroke='#3A6B4F'
+          d='M 0 20 C 150 28, 300 12, 450 20 C 600 28, 750 12, 900 20 C 1050 28, 1150 14, 1200 20'
+          stroke={ZEN_GREENS.stemDark}
           strokeWidth='2'
           strokeLinecap='round'
         />
         <path
-          d='M 0 18 C 150 26, 300 10, 450 18 C 600 26, 750 10, 900 18 C 1050 26, 1150 12, 1200 18'
-          stroke='#528567'
+          d='M 0 20 C 150 28, 300 12, 450 20 C 600 28, 750 12, 900 20 C 1050 28, 1150 14, 1200 20'
+          stroke={ZEN_GREENS.stemLight}
           strokeWidth='0.8'
           strokeLinecap='round'
         />
 
-        {/* Leaves along vine */}
+        {/* Coiled Tendril Curlicues */}
+        <ZenTendril cx={320} cy={16} scale={0.7} rotate={-35} />
+        <ZenTendril cx={680} cy={22} scale={0.7} rotate={145} />
+        <ZenTendril cx={960} cy={16} scale={0.7} rotate={-25} />
+
+        {/* Sculpted ZenLeaf foliage along the vine */}
         {[
-          { x: 120, y: 22, angle: 30 },
-          { x: 280, y: 13, angle: -35 },
-          { x: 420, y: 20, angle: 25 },
-          { x: 580, y: 14, angle: -30 },
-          { x: 740, y: 22, angle: 35 },
-          { x: 880, y: 13, angle: -25 },
-          { x: 1040, y: 21, angle: 30 },
+          { x: 120, y: 24, angle: 30 },
+          { x: 260, y: 15, angle: -35 },
+          { x: 420, y: 22, angle: 25 },
+          { x: 580, y: 16, angle: -30 },
+          { x: 740, y: 24, angle: 35 },
+          { x: 880, y: 15, angle: -25 },
+          { x: 1040, y: 23, angle: 30 },
         ].map((leaf, i) => (
-          <g key={`leaf-${i}`} transform={`translate(${leaf.x}, ${leaf.y}) rotate(${leaf.angle})`}>
-            <path
-              d='M 0 0 C 6 -8, 16 -9, 22 0 C 16 8, 6 7, 0 0 Z'
-              fill='#2D563E'
-              stroke='#4E8362'
-              strokeWidth='0.6'
-            />
-          </g>
+          <ZenLeaf key={`leaf-${i}`} cx={leaf.x} cy={leaf.y} scale={0.65} rotate={leaf.angle} />
         ))}
 
-        {/* Small Blooming Flowers along the vine */}
-        {[
-          { x: 200, y: 20, size: 8 },
-          { x: 500, y: 21, size: 9 },
-          { x: 800, y: 15, size: 8.5 },
-          { x: 1100, y: 19, size: 8 },
-        ].map((flower, i) => (
-          <g key={`flower-${i}`} transform={`translate(${flower.x}, ${flower.y})`}>
-            {[0, 72, 144, 216, 288].map((angle, j) => (
-              <circle
-                key={`petal-${j}`}
-                cx={Math.cos((angle * Math.PI) / 180) * (flower.size * 0.55)}
-                cy={Math.sin((angle * Math.PI) / 180) * (flower.size * 0.55)}
-                r={flower.size * 0.35}
-                fill={petalLight}
-                stroke={petals}
-                strokeWidth='0.4'
-              />
-            ))}
-            <circle cx='0' cy='0' r={flower.size * 0.28} fill='#F3D17A' />
-          </g>
-        ))}
+        {/* Zenflow Blooming Blossoms along the vine */}
+        <ZenSakura cx={200} cy={22} scale={0.52} color={blossomColor} />
+        <ZenDaisy cx={500} cy={23} scale={0.46} color='jasmine' />
+        <ZenSakura cx={800} cy={17} scale={0.5} color='sakura' />
+        <ZenDaisy cx={1100} cy={21} scale={0.46} color='jasmine' />
       </svg>
     </div>
   );
 };
 
 export default BotanicalDivider;
-
