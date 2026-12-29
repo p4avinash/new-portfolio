@@ -59,7 +59,7 @@ const Hero = () => {
             className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-white/90 border border-[#E4DFD3] text-xs sm:text-sm font-medium text-[#2D5A43] shadow-subtle"
           >
             <span className="w-2 h-2 rounded-full bg-[#E8838B] animate-pulse"></span>
-            <span>Fullstack Engineer | React · TypeScript · Next.js</span>
+            <span>Fullstack Engineer | React · TypeScript · Node.js</span>
           </motion.div>
 
           {/* Heading */}
@@ -67,7 +67,7 @@ const Hero = () => {
             <h1 className="text-4xl sm:text-6xl font-extrabold tracking-tight text-[#1A2920] leading-[1.12]">
               Hi, I&apos;m{" "}
               <span className="text-[#2D5A43] font-serif italic relative inline-block">
-                Avinash Kumar
+                Avinash
                 {/* Tiny Zenflow botanical blossom resting on the name */}
                 <svg
                   viewBox="-16 -16 32 32"
@@ -75,7 +75,13 @@ const Hero = () => {
                   height="22"
                   className="absolute -top-3.5 -right-3.5 overflow-visible pointer-events-none"
                 >
-                  <ZenSakura cx={0} cy={0} scale={0.46} color="rose" rotate={15} />
+                  <ZenSakura
+                    cx={0}
+                    cy={0}
+                    scale={0.46}
+                    color="rose"
+                    rotate={15}
+                  />
                 </svg>
               </span>
             </h1>
